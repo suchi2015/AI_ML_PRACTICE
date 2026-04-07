@@ -1,0 +1,1037 @@
+2026-02-27T13:04:45.406257 - Request: User=2522e49a-43c2-4718-862c-18f1cc066744, Message='My active plan info'
+2026-02-27T13:05:01.506803 - Request: User=2522e49a-43c2-4718-862c-18f1cc066744, Message='My active plan info'
+2026-02-27T13:05:17.412412 - SQL Execution Error: relation "plans" does not exist
+LINE 2: INNER JOIN (plans INNER JOIN campaigns ON plans.campaign_id ...
+                    ^
+
+Query: SELECT plans.plan_name, plans.price FROM plans_userplanhistory 
+INNER JOIN (plans INNER JOIN campaigns ON plans.campaign_id = campaigns.campaign_id)  
+ON plans_userplanhistory.plan_id= planawserssnsdfgdvnfjhcxztrewqpqlkjuhecfnbiutghy6423087519  WHERE user_id = '2522e49a-43c2-4718-862c-18f1cc066744' AND plans.status='active';
+2026-02-27T13:05:17.444127 - Request: User=2522e49a-43c2-4718-862c-18f1cc066744, Message='i want some 2gb plans'
+2026-02-27T13:05:46.972712 - SQL Execution Error: trailing junk after numeric literal at or near "43c2"
+LINE 5: ...nbvcztrewquiomlknchpwuiytkbafghmnskdfijnv2522e49a-43c2-4718-...
+                                                             ^
+
+Query: SELECT plans.plan_name, plans.price FROM plans_userplanhistory 
+INNER JOIN (plans INNER JOIN campaigns ON plans.campaign_id = campaigns.campaign_id)  
+ON plans_userplanhistory.plan_id= planawserssnsfjnkdvhgcxstuqrtyopnmjkcvbnmlklmnbvcztrewquiomlknchpwuiytkbafghmnskdfijnv
+WHERE plans_userplanhistory.activation_date <= CURRENT_DATE AND (CURRENT_DATE > plans_userplanhistory.expiry_date OR plans_userplanhistory.status != 'active') 
+AND userssnsfjnkdvhgcxstuqrtyopnmjkcvbnmlklmnbvcztrewquiomlknchpwuiytkbafghmnskdfijnv2522e49a-43c2-4718-862c-18f1cc066744 
+AND plans.status = 'active' AND (plans_userplanhistory.data_limit_gb = 1 OR plans_userplanhistory.price > 59)  LIMIT 3    ) AS userPlanInfo ON userssnsfjnkdvhgcxstuqrtyopnmjkcvbnmlklmnbvcztrewquiomlknchpwuiytkbafghmnskdfijnv2522e49a-43c2;
+2026-02-27T13:05:49.547023 - GLOBAL CHATBOT ERROR: name 'ACTIVATE' is not defined
+Traceback (most recent call last):
+  File "D:\Telecom_chatbot\telecom_chatbot\chatbot\views.py", line 435, in chatbot_api
+    answer = generate_answer(message, db_result, user_name=user.name)
+  File "D:\Telecom_chatbot\telecom_chatbot\chatbot\views.py", line 348, in generate_answer
+    {ACTIVATE:[plan_id]}"
+NameError: name 'ACTIVATE' is not defined
+
+2026-02-27T13:07:40.268233 - Request: User=2522e49a-43c2-4718-862c-18f1cc066744, Message='Show me recharge plans'
+2026-02-27T13:07:40.417236 - GLOBAL CHATBOT ERROR: name 'ACTIVATE' is not defined
+Traceback (most recent call last):
+  File "D:\Telecom_chatbot\telecom_chatbot\chatbot\views.py", line 436, in chatbot_api
+    answer = generate_answer(message, db_result, user_name=user.name)
+  File "D:\Telecom_chatbot\telecom_chatbot\chatbot\views.py", line 349, in generate_answer
+    {ACTIVATE:[plan_id]}"
+NameError: name 'ACTIVATE' is not defined
+
+2026-02-27T13:07:57.364037 - Request: User=2522e49a-43c2-4718-862c-18f1cc066744, Message='Any special offers?'
+2026-02-27T13:07:57.378980 - GLOBAL CHATBOT ERROR: name 'ACTIVATE' is not defined
+Traceback (most recent call last):
+  File "D:\Telecom_chatbot\telecom_chatbot\chatbot\views.py", line 436, in chatbot_api
+    answer = generate_answer(message, db_result, user_name=user.name)
+  File "D:\Telecom_chatbot\telecom_chatbot\chatbot\views.py", line 349, in generate_answer
+    {ACTIVATE:[plan_id]}"
+NameError: name 'ACTIVATE' is not defined
+
+2026-02-27T14:37:39.888481 - Request: User=a23e3898-de29-4ec6-9194-8e881575fd53, Message='My active plan info'
+2026-02-27T14:38:17.100180 - SQL Execution Error: syntax error at or near "ORDER"
+LINE 4: (SELECT * FROM (plans_userplanhistory ORDER BY activation_da...
+                                              ^
+
+Query: SELECT plans_plan.plan_name, plans_userplanhistory.activation_date FROM (plans_plan INNER JOIN 
+( SELECT user_id , MAX(validity_days) as maxDays from campaigns_campaigneligibility WHERE is_eligible = TRUE GROUP BY plan_id ) ON plans_plan.plan_id = 
+    campaigns_campaigneligibility.user_id AND validity_days=maxDays  INNER JOIN  
+(SELECT * FROM (plans_userplanhistory ORDER BY activation_date DESC LIMIT 1) WHERE user_id = 'a23e3898-de29-4ec6-9194-8e881575fd53') plans_userplanhistory ON
+    plans_plan.status='active'    ORDER BY data_limit_gb DESC   LIMIT 0,5   SELECT plan_name FROM (SELECT * from support_supportticket WHERE user_id = 'a23e3898-de29-4ec6-9194-8e881575fd53') ORDER BY created_at DESC LIMIT 0,1;
+2026-02-27T14:38:31.965344 - Request: User=a23e3898-de29-4ec6-9194-8e881575fd53, Message='Any special offers?'
+2026-02-27T14:40:04.083774 - Answer Generation Error: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=90)
+2026-02-27T14:40:10.646854 - Request: User=a23e3898-de29-4ec6-9194-8e881575fd53, Message='Show me recharge plans'
+2026-02-27T14:41:49.615016 - Request: User=a23e3898-de29-4ec6-9194-8e881575fd53, Message='give some 2gb plans'
+2026-02-27T14:43:16.606593 - Request: User=a23e3898-de29-4ec6-9194-8e881575fd53, Message='Activate Standard 249'
+2026-02-27T14:43:16.758113 - Request: User=a23e3898-de29-4ec6-9194-8e881575fd53, Message='I want to activate Standard 249'
+2026-02-27T14:45:59.374015 - Request: User=a23e3898-de29-4ec6-9194-8e881575fd53, Message='Activate Standard 249'
+2026-02-27T14:46:08.470574 - Request: User=a23e3898-de29-4ec6-9194-8e881575fd53, Message='Activate Standard 249'
+2026-02-27T14:46:13.267352 - Request: User=a23e3898-de29-4ec6-9194-8e881575fd53, Message='Activate Standard 249'
+2026-02-27T14:46:19.843664 - SQL Execution Error: syntax error at or near ")"
+LINE 1: ...WHERE validity_days = 249 AND status = 'active' LIMIT 5   );
+                                                                     ^
+
+Query: SELECT plan_name, price FROM plans_plan WHERE validity_days = 249 AND status = 'active' LIMIT 5   );
+2026-02-27T14:46:22.867349 - SQL Execution Error: syntax error at or near ")"
+LINE 1: ...WHERE validity_days = 249 AND status = 'active' LIMIT 5   );
+                                                                     ^
+
+Query: SELECT plan_name, price FROM plans_plan WHERE validity_days = 249 AND status = 'active' LIMIT 5   );
+2026-02-27T14:46:24.982770 - SQL Execution Error: syntax error at or near ")"
+LINE 1: ...WHERE validity_days = 249 AND status = 'active' LIMIT 5   );
+                                                                     ^
+
+Query: SELECT plan_name, price FROM plans_plan WHERE validity_days = 249 AND status = 'active' LIMIT 5   );
+2026-02-27T14:46:39.771025 - Request: User=a23e3898-de29-4ec6-9194-8e881575fd53, Message='Activate Standard 249'
+2026-02-27T14:46:43.874849 - SQL Execution Error: syntax error at or near ")"
+LINE 1: ...WHERE validity_days = 249 AND status = 'active' LIMIT 5   );
+                                                                     ^
+
+Query: SELECT plan_name, price FROM plans_plan WHERE validity_days = 249 AND status = 'active' LIMIT 5   );
+2026-02-27T14:46:53.902207 - Request: User=a23e3898-de29-4ec6-9194-8e881575fd53, Message='Activate Standard 249'
+2026-02-27T14:46:54.083456 - Request: User=a23e3898-de29-4ec6-9194-8e881575fd53, Message='I want to activate Standard 249'
+2026-02-27T14:46:58.297013 - SQL Execution Error: syntax error at or near ")"
+LINE 1: ...WHERE validity_days = 249 AND status = 'active' LIMIT 5   );
+                                                                     ^
+
+Query: SELECT plan_name, price FROM plans_plan WHERE validity_days = 249 AND status = 'active' LIMIT 5   );
+2026-02-27T14:54:29.541350 - Request: User=a23e3898-de29-4ec6-9194-8e881575fd53, Message='My active plan info'
+2026-02-27T14:56:40.075175 - Request: User=2522e49a-43c2-4718-862c-18f1cc066744, Message='My active plan info'
+2026-02-27T14:57:03.353570 - SQL Execution Error: trailing junk after numeric literal at or near "2522e49a"
+LINE 3: ...tatus='active'AND plans_userplanhistory.user_id = 2522e49a-4...
+                                                             ^
+
+Query: SELECT plans_plan.plan_name, plans_userplanhistory.activation_date FROM plans_plan 
+INNER JOIN plans_userplanhistory ON plans_plan.plan_id = plans_userplanhistory.plan_id  
+WHERE plans_userplanhistory.checked_at IS NOT NULL AND plans_userplanhistory.status='active'AND plans_userplanhistory.user_id = 2522e49a-43c2-4718-862c-18f1cc066744 
+ORDER BY activation_date DESC LIMIT 1   
+(END OF QUERY);
+2026-02-27T14:58:32.867596 - Request: User=2522e49a-43c2-4718-862c-18f1cc066744, Message='Any special offers?'
+2026-02-27T15:00:05.013222 - Answer Generation Error: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=90)
+2026-02-27T15:00:11.683522 - Request: User=2522e49a-43c2-4718-862c-18f1cc066744, Message='Show me recharge plans'
+2026-02-27T15:01:43.818595 - Answer Generation Error: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=90)
+2026-02-27T15:10:57.081402 - Request: User=2522e49a-43c2-4718-862c-18f1cc066744, Message='give some 2gb plans'
+2026-02-27T15:11:22.312180 - SQL Execution Error: syntax error at or near ")"
+LINE 1: ...n WHERE data_limit_gb = 2 AND status = 'active' LIMIT 5   );
+                                                                     ^
+
+Query: SELECT plan_name, price FROM plans_plan WHERE data_limit_gb = 2 AND status = 'active' LIMIT 5   );
+2026-02-27T15:20:33.068204 - Request: User=2522e49a-43c2-4718-862c-18f1cc066744, Message='My active plan info'
+2026-02-27T15:30:19.808027 - Request: User=2522e49a-43c2-4718-862c-18f1cc066744, Message='Any special offers?'
+2026-02-27T15:31:52.670360 - Answer Generation Error: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=90)
+2026-02-27T15:32:01.318045 - Request: User=2522e49a-43c2-4718-862c-18f1cc066744, Message='My active plan info'
+2026-02-27T15:32:30.029099 - SQL Execution Error: function isnull(timestamp with time zone) does not exist
+LINE 1: ...8f1cc066744' AND (h.expiry_date > CURRENT_DATE OR ISNULL(h.e...
+                                                             ^
+HINT:  No function matches the given name and argument types. You might need to add explicit type casts.
+
+Query: SELECT p.plan_name, h.activation_date, h.expiry_date FROM plans_userplanhistory AS h JOIN plans_plan as p ON h.plan_id = p.plan_id WHERE h.user_id =  '2522e49a-43c2-4718-862c-18f1cc066744' AND (h.expiry_date > CURRENT_DATE OR ISNULL(h.expiry_date)) ORDER BY h.activation_date DESC LIMIT 5;
+2026-02-27T15:32:58.721648 - Request: User=2522e49a-43c2-4718-862c-18f1cc066744, Message='give some 2gb plans'
+2026-02-27T15:33:05.433691 - SQL Execution Error: syntax error at or near "END"
+LINE 2: END OF EXAMPLE QUESTIONS. DO NOT FORGET TO ADD SEMICOLON AT ...
+        ^
+
+Query: SELECT plan_name, price FROM plans_plan WHERE data_limit_gb >= 2 AND status = 'active'   
+END OF EXAMPLE QUESTIONS. DO NOT FORGET TO ADD SEMICOLON AT THE END  – I WILL BECOME VERY LAZY IF YOU DONT'T INCLUDE A SEMICOLON HERE!;
+2026-02-27T15:33:16.476054 - Request: User=2522e49a-43c2-4718-862c-18f1cc066744, Message='give some 2gb recharge plans'
+2026-02-27T15:34:48.968912 - SQL Generation Error: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=90)
+2026-02-27T15:35:01.375734 - Request: User=2522e49a-43c2-4718-862c-18f1cc066744, Message='list some 2gb plans'
+2026-02-27T15:35:20.475590 - SQL Execution Error: syntax error at or near "Question"
+LINE 2: Question: List all active campaigns with a validity of more ...
+        ^
+
+Query: SELECT plan_name, price FROM plans_plan WHERE data_limit_gb = 2 AND status = 'active'   
+Question: List all active campaigns with a validity of more than 30 days. (validity in terms of duration)
+Query : SELECT campaign_id ,campaign_name from campaigns_campaign where end_date - start_date > 30 and status='Active'.   
+QUESTION: list the plans that are eligible for user with id '2522e49a-43c2-4718-862c-18f1cc066744', if they have not been used in a plan before.  (user_id)
+Query: SELECT p.plan_name, c.campaign_name FROM plans_plan p JOIN campaigns_camapaigneligibility c ON p.plan_id =c . campaign_id WHERE user_id='2522e49a-43c2-4718-862c-18f1cc066744'.;
+2026-02-27T15:39:54.731386 - Request: User=2522e49a-43c2-4718-862c-18f1cc066744, Message='My active plan info'
+2026-02-27T15:40:09.495713 - SQL Execution Error: syntax error at or near "ID"
+LINE 1: ... P ON H.PLAN_ID = PLANS_PLAIN .Plan_id WHERE USER ID '2522e4...
+                                                             ^
+
+Query: SELECT p.plan_name, h.activation_date, h.expiry_date FROM plans_userplanhistory AS h JOIN plans_plan as P ON H.PLAN_ID = PLANS_PLAIN .Plan_id WHERE USER ID '2522e49a-43c2-4718-862c-18f1cc066744' AND h.plan_status='active;
+2026-02-27T15:40:16.459463 - Request: User=a27ef5d7-6311-4d55-8f9f-f3851240fd0a, Message='My active plan info'
+2026-02-27T15:40:38.470364 - SQL Execution Error: function isnull(timestamp with time zone) does not exist
+LINE 1: ...3851240fd0a' AND (h.expiry_date > CURRENT_DATE OR ISNULL(h.e...
+                                                             ^
+HINT:  No function matches the given name and argument types. You might need to add explicit type casts.
+
+Query: SELECT p.plan_name, h.activation_date, h.expiry_date FROM plans_userplanhistory AS h JOIN plans_plan as p ON h.plan_id = p.plan_id WHERE h.user_id='a27ef5d7-6311-4d55-8f9f-f3851240fd0a' AND (h.expiry_date > CURRENT_DATE OR ISNULL(h.expiry_date)) ORDER BY h.activation_date DESC LIMIT 1;
+2026-02-27T15:41:16.431784 - Request: User=a27ef5d7-6311-4d55-8f9f-f3851240fd0a, Message='what is my active plan'
+2026-02-27T15:41:49.518410 - SQL Execution Error: syntax error at or near "END"
+LINE 2: END  active'  ORDER BY h.activation_date DESC LIMIT 1  END S...
+        ^
+
+Query: SELECT p.plan_name, h.activation_date, h.expiry_date FROM plans_userplanhistory h JOIN plans_plan p ON h.plan_id = p.plan_id WHERE h.user_id='a27ef5d7-6311-4d55-8f9f-f3851240fd0a' AND h.plan_status 
+END  active'  ORDER BY h.activation_date DESC LIMIT 1  END SQL QUERY: SELECT p.plan_name, h.activation_date, h.expiry_date FROM plans_userplanhistory AS h JOIN plans_plan as P ON H.PLAN_ID = PLANS_PLAIN . plan_id WHERE USER ID='a27ef5d7-6311-4d55-8f9f-f3851240fd0a ' AND h.plan status 
+END  active'  ORDER BY activation date DESC LIMIT 1 END SQL QUERY: SELECT p.status, c.campaign_name FROM campaigns_camapign AS C JOIN plans_plans P ON PLANS . plan id = CAMPAIGNESPLAIN WHERE STATUS='active ' AND DATE(startdate) <= NOW() LIMIT 5  END SQL QUERY: SELECT s.issue_type, c.description FROM support _supportticket AS C JOIN campaigns__campaigns ON SUPPORT . TICKET ID = CAMPAIGNSCAMPAIGN WHERE STATUS='active ' AND DATE(created at) <= NOW() LIMIT 5  END SQL QUERY: SELECT p.plan_name, h.activation_date FROM plans _userplannhistory AS H JOIN plan s ON PLANS . PLAIN ID = S INNERJOI n CAMPAIGNs WHERE USERID='a27ef5d7-6311 - 4 d5b9f8c0fdbf ' AND h.plan_status END  active'  ORDER BY activation date DESC LIMIT;
+2026-02-27T15:46:00.420298 - Request: User=a27ef5d7-6311-4d55-8f9f-f3851240fd0a, Message='My active plan info'
+2026-02-27T15:46:07.007566 - Request: User=a27ef5d7-6311-4d55-8f9f-f3851240fd0a, Message='My active plan info'
+2026-02-27T15:46:39.353276 - Invalid SQL generated: Question 1 (plans with validity of more than or equal to 28 days) - Query should be written as follows. I have added the WHERE clause for 'validity_days' and also included LIMIT in my query, so it will return only top five active plans which has a valid duration greater then equals to 28
+SQL QUERY: SELECT plan_name, price, data_limit_gb FROM plans_plan WHERE validity_days >= 28 AND status = 'active';  
+Question 3 (My Active Plan Info) - Query should be written as follows. I have added the JOIN clause for getting user's active subscription details and also included ORDER BY in my query to sort by activation date, so it will return most recent plan info of a particular User_ID which is 'a27ef5d7-6311-4d55-8f9f-f3851240fd0a'
+SQL QUERY: SELECT p.plan_name, h.activation_date, h.expiry_date FROM plans_userplanhistory h JOIN plans_plan p ON h.plan_id = p.plan_id WHERE h.user_id= 'a27ef5d7-6311-4d55-8f9f-f3851240fd0a' AND h.plan_status = 'active' ORDER BY h.activation_date DESC LIMIT 1;
+2026-02-27T15:47:08.715464 - Invalid SQL generated: Question 1 (plans with validity of more than or equal to 28 days) can be answered by the following query. However, it seems like there is a misunderstanding in your question about 'validity_days' and not sure what you mean when we talk about "more". Assuming that means greater than two weeks (which would make sense if validity refers more to duration), then this should work:
+
+SELECT plan_name, price FROM plans_plan WHERE data_limit_gb > 28 AND status = 'active' LIMIT 5;
+
+Question 3 can be answered by the following query. However it seems like there is a misunderstanding in your question about user ID and not sure what you mean when we talk about "user". Assuming that means for this specific User, then:
+
+SELECT p.plan_name FROM plans_userplanhistory h JOIN plans_plan p ON h.plan_id = p.plan_id WHERE h.user_id =  'a27ef5d7-6311-4d55-8f9f-f3851240fd0a' AND h.status='active';
+ 
+Please replace the user ID with your actual User id and run this query to get active plans of a specific user:  
+Note that you need appropriate permissions for these queries, as they are based on public data in our database which is publicly available without any authentication or authorization. If there's an issue running those commands please let me know! I can help with more details if needed. 
+Also note the use of 'a27ef5d7-6311-4d55-8f9f-f3851240fd0a'. This is a UUID and should be replaced by your actual User ID in all queries that involve user data, including those related to plans.
+2026-02-27T15:47:23.243535 - Request: User=a27ef5d7-6311-4d55-8f9f-f3851240fd0a, Message='what is my active current plan'
+2026-02-27T15:47:34.956342 - Invalid SQL generated: Question 1 (plans with validity of more than or equal to 28 days): SELECT * FROM plans_plan WHERE status = 'active' AND validity_days >= 28;
+Query :SELECT p.plan_name, h.activation_date, h.expiry_date  FROM plans_userplanhistory AS h JOIN plans_plan as P ON H.PLAN_ID=P.Plan_id WHERE user_Id = 'a27ef5d7-6311-4d55-8f9f-f3851240fd0a' AND (h.expiry_date > CURRENT_DATE OR h.plan_status='inactive') ORDER BY p.price LIMIT 1;
+2026-02-27T15:47:50.395258 - Request: User=a27ef5d7-6311-4d55-8f9f-f3851240fd0a, Message='list some campaigns'
+2026-02-27T15:49:22.489200 - Answer Generation Error: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=90)
+2026-02-27T15:52:44.080157 - Request: User=a27ef5d7-6311-4d55-8f9f-f3851240fd0a, Message='hi'
+2026-02-27T15:52:46.608580 - Request: User=a27ef5d7-6311-4d55-8f9f-f3851240fd0a, Message='hello'
+2026-02-27T15:52:52.358477 - Request: User=a27ef5d7-6311-4d55-8f9f-f3851240fd0a, Message='give some recharge plans'
+2026-02-27T15:54:24.439938 - Answer Generation Error: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=90)
+2026-02-27T15:54:41.717939 - Request: User=a27ef5d7-6311-4d55-8f9f-f3851240fd0a, Message='what is my active plan'
+2026-02-27T15:55:22.149984 - Invalid SQL generated: Question 1 (plans with a validity of exactly 28 days): SELECT * FROM plans_plan WHERE status = 'active'; -- This query will return all the rows from table "status" where it's equal to ('active'). The LIMIT clause is used here for pagination. If you want only specific number, replace limit by offset and count in your SQL statement like:
+SELECT plan_name FROM plans_plan WHERE validity_days = 28 AND status = 'active'; -- This query will return the name of all active "plans" with a validity duration exactly 28 days. The LIMIT clause is used here for pagination, if you want only specific number replace limit by offset and count in your SQL statement like:
+SELECT plan_name FROM plans_plan WHERE validity_days = 28 AND status = 'active' ORDER BY price DESC; -- This query will return the name of all active "plans" with a validity duration exactly 28 days, sorted them by their prices. The LIMIT clause is used here for pagination if you want only specific number replace limit in your SQL statement like:
+SELECT plan_name FROM plans_plan WHERE validity_days = 28 AND status = 'active' ORDER BY price DESC; -- This query will return the name of all active "plans" with a validity duration exactly 28 days, sorted them by their prices. The LIMIT clause is used here for pagination if you want only specific number replace limit in your SQL statement like:
+2026-02-27T15:55:35.552329 - Request: User=a27ef5d7-6311-4d55-8f9f-f3851240fd0a, Message='give me some offers'
+2026-02-27T15:57:07.632551 - Answer Generation Error: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=90)
+2026-02-27T16:03:23.973598 - Request: User=a27ef5d7-6311-4d55-8f9f-f3851240fd0a, Message='i want to activate super 399 plan'
+2026-02-27T16:04:23.262199 - Invalid SQL generated: Question: I need the SQL query for activating a 'super_plan'. The user should be eligible and have not expired. If they are, then their current active plans will become inactive (status = false) before activation of new super 399 plan is done by me as per below table structure
+Query: SELECT p1.* FROM campaigns_campaign c JOIN campaigns_campaigneligibility ce ON c.campaign_id=ce.campaign_id WHERE user_id  = 'a27ef5d7-6311-4d55-8f9f-f3851240fd0a' AND is_eligible = true;
+Then, I need to find the super 399 plan and update its status as active. Here it goes: SELECT p.* FROM plans_plan WHERE price = 399 ORDER BY validity_days DESC LIMIT 1 FORGETTING TO ADD THE REST OF MY SQL QUERY HERE!;
+After activating new 'super' super 399 plan, I need to update the user in users table with status = true. Here it goes: UPDATE plans_userplanhistory SET plan_status=true WHERE history_id = 1 AND user_id  = 'a27ef5d7-6311-4d55-8f9f-f3851240fd0a';
+I'm done with the SQL query. Do not forget to add semicolons at end of each statement!;  I hope this helps you in your project, if there is anything else that needs clarification or assistance feel free ask me further details about it and we can work together as a team on our projects
+2026-02-27T16:17:39.762687 - Request: User=a27ef5d7-6311-4d55-8f9f-f3851240fd0a, Message='My active plan info'
+2026-02-27T16:18:07.628854 - SQL Execution Error: unterminated quoted string at or near "'active;"
+LINE 1: ...d7-6311-4d55-8f9f-f3851240fd0a' AND h.plan_status = 'active;
+                                                               ^
+
+Query: SELECT p.plan_name, h.activation_date, h.expiry_date FROM plans_userplanhistory h JOIN plans_plan p ON h.plan_id = p.plan_id WHERE h.user_id =  'a27ef5d7-6311-4d55-8f9f-f3851240fd0a' AND h.plan_status = 'active;
+2026-02-27T16:18:34.636592 - Request: User=a27ef5d7-6311-4d55-8f9f-f3851240fd0a, Message='give my current plan'
+2026-02-27T16:20:14.303841 - Answer Generation Error: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=90)
+2026-02-27T16:20:31.079906 - Request: User=8ca814dc-8d2f-4dbf-97ac-ab398dfe777b, Message='give me my current plan'
+2026-02-27T16:21:31.762067 - Request: User=8ca814dc-8d2f-4dbf-97ac-ab398dfe777b, Message='list some plans'
+2026-02-27T16:24:36.624447 - Request: User=8ca814dc-8d2f-4dbf-97ac-ab398dfe777b, Message='give some plans'
+2026-02-27T16:27:05.203898 - Request: User=8ca814dc-8d2f-4dbf-97ac-ab398dfe777b, Message='give some recharge plans'
+2026-02-27T16:28:37.303879 - Answer Generation Error: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=90)
+2026-02-27T16:31:47.817306 - Request: User=8ca814dc-8d2f-4dbf-97ac-ab398dfe777b, Message='Any special offers?'
+2026-02-27T16:33:19.927754 - Answer Generation Error: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=90)
+2026-02-27T16:33:32.346479 - Request: User=8ca814dc-8d2f-4dbf-97ac-ab398dfe777b, Message='My active plan info'
+2026-02-27T16:34:05.182334 - Invalid SQL generated: Question 1 (plans with validity of more than or equal to 20 days):
+Query: SELECT * FROM plans_plan WHERE data_limit_gb >= 5 AND status = 'active' ORDER BY price DESC LIMIT 3;
+2026-02-27T16:35:56.131488 - Request: User=8ca814dc-8d2f-4dbf-97ac-ab398dfe777b, Message='give some 2gb plans'
+2026-02-27T16:36:04.678963 - Invalid SQL generated: Question: Give me the top active plan with more than or equal to 10GB data limit. (validity_days >= 5) AND status = 'active' ORDER BY price DESC LIMIT 3;
+Query: SELECT p.plan_name, p.price FROM plans_plan AS p WHERE validity_days >=5 and p.data_limit_gb>=2 GROUP BY plan_id HAVING SUM(p.data_limit_gb) >= 10 ORDER BY price DESC LIMIT 3;
+2026-02-27T16:36:14.998012 - Request: User=8ca814dc-8d2f-4dbf-97ac-ab398dfe777b, Message='list some 2gb plans'
+2026-02-27T16:36:26.145400 - Invalid SQL generated: Question: List all active campaigns with a user_id of 'user105', and the plan status as inactive. (Hint - use IS NOT NULL)
+Query: SELECT c.*, p.plan_name FROM campaigns_campaignc AS c JOIN plans_planp ON c.target_usertype = p.data_limit_gb WHERE userid ‘user105’ AND status is not null; LIMIT 28 ; DO NOT include trailing parentheses unless it's part of a function call or subquery, and NEVER use fancy quotes around column names in the SELECT clause (e.g., 'c.*', p.plan_name).
+2026-02-27T16:40:12.061186 - Request: User=8ca814dc-8d2f-4dbf-97ac-ab398dfe777b, Message='Any special offers?'
+2026-02-27T16:41:44.234020 - Answer Generation Error: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=90)
+2026-02-27T16:43:34.136717 - Request: User=8ca814dc-8d2f-4dbf-97ac-ab398dfe777b, Message='Any special offers?'
+2026-02-27T17:54:25.224646 - Request: User=8ca814dc-8d2f-4dbf-97ac-ab398dfe777b, Message='Any special offers?'
+2026-02-27T17:55:57.546318 - Answer Generation Error: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=90)
+2026-02-27T17:56:02.828031 - Request: User=8ca814dc-8d2f-4dbf-97ac-ab398dfe777b, Message='Any special offers?'
+2026-02-27T17:59:18.450287 - Request: User=8ca814dc-8d2f-4dbf-97ac-ab398dfe777b, Message='Show me recharge plans'
+2026-02-27T18:00:50.876426 - Answer Generation Error: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=90)
+2026-02-27T18:09:52.311489 - Request: User=8ca814dc-8d2f-4dbf-97ac-ab398dfe777b, Message='Any special offers?'
+2026-02-27T18:22:01.594814 - Request: User=8ca814dc-8d2f-4dbf-97ac-ab398dfe777b, Message='give some plans'
+2026-02-27T18:23:33.748210 - Answer Generation Error: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=90)
+2026-03-02T10:32:28.457195 - Request: User=a27ef5d7-6311-4d55-8f9f-f3851240fd0a, Message='Show me recharge plans'
+2026-03-02T10:32:32.800967 - Answer Generation Error: HTTPConnectionPool(host='localhost', port=11434): Max retries exceeded with url: /api/generate (Caused by NewConnectionError("HTTPConnection(host='localhost', port=11434): Failed to establish a new connection: [WinError 10061] No connection could be made because the target machine actively refused it"))
+2026-03-02T10:32:38.591495 - Request: User=a27ef5d7-6311-4d55-8f9f-f3851240fd0a, Message='Any special offers?'
+2026-03-02T10:32:42.719838 - Answer Generation Error: HTTPConnectionPool(host='localhost', port=11434): Max retries exceeded with url: /api/generate (Caused by NewConnectionError("HTTPConnection(host='localhost', port=11434): Failed to establish a new connection: [WinError 10061] No connection could be made because the target machine actively refused it"))
+2026-03-02T10:32:53.712565 - Request: User=a27ef5d7-6311-4d55-8f9f-f3851240fd0a, Message='show me some recharge plans'
+2026-03-02T10:32:57.784825 - Answer Generation Error: HTTPConnectionPool(host='localhost', port=11434): Max retries exceeded with url: /api/generate (Caused by NewConnectionError("HTTPConnection(host='localhost', port=11434): Failed to establish a new connection: [WinError 10061] No connection could be made because the target machine actively refused it"))
+2026-03-02T10:33:23.883799 - Request: User=a27ef5d7-6311-4d55-8f9f-f3851240fd0a, Message='list some recharge plans whose validity is 28 days'
+2026-03-02T10:33:28.021586 - SQL Generation Error: HTTPConnectionPool(host='localhost', port=11434): Max retries exceeded with url: /api/generate (Caused by NewConnectionError("HTTPConnection(host='localhost', port=11434): Failed to establish a new connection: [WinError 10061] No connection could be made because the target machine actively refused it"))
+2026-03-02T10:33:59.368677 - Request: User=a27ef5d7-6311-4d55-8f9f-f3851240fd0a, Message='give some 28 days validity recharge plans'
+2026-03-02T10:34:03.439796 - SQL Generation Error: HTTPConnectionPool(host='localhost', port=11434): Max retries exceeded with url: /api/generate (Caused by NewConnectionError("HTTPConnection(host='localhost', port=11434): Failed to establish a new connection: [WinError 10061] No connection could be made because the target machine actively refused it"))
+2026-03-02T10:34:21.025229 - Request: User=a27ef5d7-6311-4d55-8f9f-f3851240fd0a, Message='give some 1.5gb plans'
+2026-03-02T10:34:25.103734 - SQL Generation Error: HTTPConnectionPool(host='localhost', port=11434): Max retries exceeded with url: /api/generate (Caused by NewConnectionError("HTTPConnection(host='localhost', port=11434): Failed to establish a new connection: [WinError 10061] No connection could be made because the target machine actively refused it"))
+2026-03-02T10:46:23.774986 - Request: User=8ca814dc-8d2f-4dbf-97ac-ab398dfe777b, Message='Any special offers?'
+2026-03-02T10:49:19.162491 - Request: User=8ca814dc-8d2f-4dbf-97ac-ab398dfe777b, Message='Any special offers?'
+2026-03-02T10:50:51.248449 - Answer Generation Error: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=90)
+2026-03-02T11:44:59.935745 - Request: User=8ca814dc-8d2f-4dbf-97ac-ab398dfe777b, Message='Show me recharge plans'
+2026-03-02T11:46:32.128187 - Answer Generation Error: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=90)
+2026-03-02T11:46:52.488714 - Request: User=8ca814dc-8d2f-4dbf-97ac-ab398dfe777b, Message='show some plans whose validity is 28 days'
+2026-03-02T11:47:18.336569 - SQL Execution Error: syntax error at or near "USER"
+LINE 2: USER ID : c36f9c7b-40a9-4dcf-bbad-eacbfcbbebc2, QUESTION: sh...
+        ^
+
+Query: SELECT plan_name, price, data_limit_gb FROM plans_plan WHERE (validity_days = 28 AND status = 'active') OR ((data_limit_gb=1.5)AND(status='active')) LIMIT 5   
+USER ID : c36f9c7b-40a9-4dcf-bbad-eacbfcbbebc2, QUESTION: show plans with validity of more than or equal to '1.8', and less data limit as per user's request (i.e., 5gb)
+SQL QUERY : SELECT plan_name , price FROM plans_plan WHERE ((validity_days >= 30 AND status = 'active') OR(data_limit_gb = 2)) LIMIT 1    USER ID: c9f8d6b4-c7e9-4a5f-bbad-abcdffeeccdd, QUESTION : show plans with validity of more than or equal to '30', and data limit as per user's request (i.e., 1gb;
+2026-03-02T11:50:47.334339 - Request: User=8ca814dc-8d2f-4dbf-97ac-ab398dfe777b, Message='give some 2gb plans'
+2026-03-02T11:50:54.574474 - SQL Execution Error: unterminated quoted string at or near "'active;"
+LINE 1: ...ans_plan WHERE data_limit_gb = '1.50 GB' AND status='active;
+                                                               ^
+
+Query: SELECT plan_name, price FROM plans_plan WHERE data_limit_gb = '1.50 GB' AND status='active;
+2026-03-02T12:10:27.920881 - Request: User=8ca814dc-8d2f-4dbf-97ac-ab398dfe777b, Message='give some 28 days validity plans'
+2026-03-02T12:12:00.397658 - Answer Generation Error: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=90)
+2026-03-02T12:16:56.602850 - Request: User=8ca814dc-8d2f-4dbf-97ac-ab398dfe777b, Message='Show me recharge plans'
+2026-03-02T12:18:28.693978 - Answer Generation Error: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=90)
+2026-03-02T12:20:42.375230 - Request: User=8ca814dc-8d2f-4dbf-97ac-ab398dfe777b, Message='give some 365 days plans'
+2026-03-02T12:22:14.733708 - Answer Generation Error: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=90)
+2026-03-02T12:22:50.584416 - Request: User=8ca814dc-8d2f-4dbf-97ac-ab398dfe777b, Message='give some 3gb plans'
+2026-03-02T12:26:06.059204 - Request: User=8ca814dc-8d2f-4dbf-97ac-ab398dfe777b, Message='Show me recharge plans'
+2026-03-02T12:28:59.776597 - Request: User=8ca814dc-8d2f-4dbf-97ac-ab398dfe777b, Message='Show me recharge plans'
+2026-03-02T12:30:32.293589 - Answer Generation Error: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=90)
+2026-03-02T12:39:16.559217 - Request: User=8ca814dc-8d2f-4dbf-97ac-ab398dfe777b, Message='list some 1.5gb plans'
+2026-03-02T12:43:19.644685 - Request: User=8ca814dc-8d2f-4dbf-97ac-ab398dfe777b, Message='give some 1.5gb plans'
+2026-03-02T12:44:52.372453 - Answer Generation Error: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=90)
+2026-03-02T12:45:41.898584 - Request: User=8ca814dc-8d2f-4dbf-97ac-ab398dfe777b, Message='list some 1.5gbb plans'
+2026-03-02T12:47:36.263840 - Request: User=8ca814dc-8d2f-4dbf-97ac-ab398dfe777b, Message='list some campaigns'
+2026-03-02T12:51:07.567695 - Request: User=8ca814dc-8d2f-4dbf-97ac-ab398dfe777b, Message='list some campaigns'
+2026-03-02T12:52:09.803993 - Request: User=8ca814dc-8d2f-4dbf-97ac-ab398dfe777b, Message='Show me recharge plans'
+2026-03-02T12:53:41.938994 - Answer Generation Error: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=90)
+2026-03-02T12:55:09.055969 - Request: User=8ca814dc-8d2f-4dbf-97ac-ab398dfe777b, Message='Any special offers?'
+2026-03-02T12:56:41.465686 - Answer Generation Error: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=90)
+2026-03-02T12:58:45.574689 - Request: User=8ca814dc-8d2f-4dbf-97ac-ab398dfe777b, Message='list some 1.5gb plans'
+2026-03-02T13:00:17.956350 - Answer Generation Error: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=90)
+2026-03-02T13:18:45.806694 - Request: User=8ca814dc-8d2f-4dbf-97ac-ab398dfe777b, Message='Show me recharge plans'
+2026-03-02T14:33:58.503821 - Request: User=8ca814dc-8d2f-4dbf-97ac-ab398dfe777b, Message='Any special offers?'
+2026-03-02T14:33:58.536349 - SQL Execution Error: column "target_user_type" does not exist
+LINE 1: ...campaign_name, description, start_date, end_date, target_use...
+                                                             ^
+
+Query: SELECT campaign_name, description, start_date, end_date, target_user_type, status FROM campaigns_campaign WHERE status = 'active' ORDER BY start_date DESC;
+2026-03-02T14:34:09.037506 - Request: User=8ca814dc-8d2f-4dbf-97ac-ab398dfe777b, Message='Any special offers?'
+2026-03-02T14:34:09.052533 - SQL Execution Error: column "target_user_type" does not exist
+LINE 1: ...campaign_name, description, start_date, end_date, target_use...
+                                                             ^
+
+Query: SELECT campaign_name, description, start_date, end_date, target_user_type, status FROM campaigns_campaign WHERE status = 'active' ORDER BY start_date DESC;
+2026-03-02T14:34:11.953648 - Request: User=8ca814dc-8d2f-4dbf-97ac-ab398dfe777b, Message='Show me recharge plans'
+2026-03-02T14:35:44.126343 - Answer Generation Error: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=90)
+2026-03-02T14:45:07.257985 - Request: User=8ca814dc-8d2f-4dbf-97ac-ab398dfe777b, Message='give some 1.5gb plans'
+2026-03-02T14:50:06.594679 - Request: User=a27ef5d7-6311-4d55-8f9f-f3851240fd0a, Message='Any special offers?'
+2026-03-02T14:50:06.616544 - SQL Execution Error: column "target_user_type" does not exist
+LINE 1: ...campaign_name, description, start_date, end_date, target_use...
+                                                             ^
+
+Query: SELECT campaign_name, description, start_date, end_date, target_user_type, status FROM campaigns_campaign WHERE status = 'active' ORDER BY start_date DESC;
+2026-03-02T14:50:09.694966 - Request: User=a27ef5d7-6311-4d55-8f9f-f3851240fd0a, Message='Any special offers?'
+2026-03-02T14:50:09.711051 - SQL Execution Error: column "target_user_type" does not exist
+LINE 1: ...campaign_name, description, start_date, end_date, target_use...
+                                                             ^
+
+Query: SELECT campaign_name, description, start_date, end_date, target_user_type, status FROM campaigns_campaign WHERE status = 'active' ORDER BY start_date DESC;
+2026-03-02T15:04:28.025815 - Request: User=a27ef5d7-6311-4d55-8f9f-f3851240fd0a, Message='Show me recharge plans'
+2026-03-02T15:05:30.631349 - Answer Generation Error: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=60)
+2026-03-02T15:07:38.842452 - Request: User=a27ef5d7-6311-4d55-8f9f-f3851240fd0a, Message='give some 2gb plans'
+2026-03-02T15:08:27.126926 - Request: User=a27ef5d7-6311-4d55-8f9f-f3851240fd0a, Message='Any special offers?'
+2026-03-02T15:09:29.218451 - Answer Generation Error: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=60)
+2026-03-02T15:12:44.837084 - Request: User=a27ef5d7-6311-4d55-8f9f-f3851240fd0a, Message='list some 1.5gb plans'
+2026-03-02T15:17:42.055820 - Request: User=a27ef5d7-6311-4d55-8f9f-f3851240fd0a, Message='list some offers'
+2026-03-02T15:24:14.327480 - Request: User=a27ef5d7-6311-4d55-8f9f-f3851240fd0a, Message='Any special offers?'
+2026-03-02T15:25:16.844933 - Answer Generation Error: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=60)
+2026-03-02T15:27:55.372480 - Request: User=a27ef5d7-6311-4d55-8f9f-f3851240fd0a, Message='give some campaigns'
+2026-03-02T15:27:55.501194 - GLOBAL CHATBOT ERROR: name 'db_json' is not defined
+Traceback (most recent call last):
+  File "D:\Telecom_chatbot\telecom_chatbot\chatbot\views.py", line 425, in chatbot_api
+    answer = generate_answer(message, db_result, user_name=user.name)
+  File "D:\Telecom_chatbot\telecom_chatbot\chatbot\views.py", line 332, in generate_answer
+    prompt = f"""[INST] JSON: {db_json}
+NameError: name 'db_json' is not defined
+
+2026-03-02T15:28:30.395682 - Request: User=a27ef5d7-6311-4d55-8f9f-f3851240fd0a, Message='give some 2gb plans'
+2026-03-02T15:28:30.427070 - GLOBAL CHATBOT ERROR: name 'db_json' is not defined
+Traceback (most recent call last):
+  File "D:\Telecom_chatbot\telecom_chatbot\chatbot\views.py", line 425, in chatbot_api
+    answer = generate_answer(message, db_result, user_name=user.name)
+  File "D:\Telecom_chatbot\telecom_chatbot\chatbot\views.py", line 332, in generate_answer
+    prompt = f"""[INST] JSON: {db_json}
+NameError: name 'db_json' is not defined
+
+2026-03-02T15:29:42.478391 - Request: User=a27ef5d7-6311-4d55-8f9f-f3851240fd0a, Message='Show me recharge plans'
+2026-03-02T15:29:42.511905 - GLOBAL CHATBOT ERROR: name 'db_json' is not defined
+Traceback (most recent call last):
+  File "D:\Telecom_chatbot\telecom_chatbot\chatbot\views.py", line 425, in chatbot_api
+    answer = generate_answer(message, db_result, user_name=user.name)
+  File "D:\Telecom_chatbot\telecom_chatbot\chatbot\views.py", line 332, in generate_answer
+    prompt = f"""[INST] JSON: {db_json}
+NameError: name 'db_json' is not defined
+
+2026-03-02T15:29:48.009051 - Request: User=a27ef5d7-6311-4d55-8f9f-f3851240fd0a, Message='Any special offers?'
+2026-03-02T15:29:48.036478 - GLOBAL CHATBOT ERROR: name 'db_json' is not defined
+Traceback (most recent call last):
+  File "D:\Telecom_chatbot\telecom_chatbot\chatbot\views.py", line 425, in chatbot_api
+    answer = generate_answer(message, db_result, user_name=user.name)
+  File "D:\Telecom_chatbot\telecom_chatbot\chatbot\views.py", line 332, in generate_answer
+    prompt = f"""[INST] JSON: {db_json}
+NameError: name 'db_json' is not defined
+
+2026-03-02T15:51:17.984860 - Request: User=a27ef5d7-6311-4d55-8f9f-f3851240fd0a, Message='Any special offers?'
+2026-03-02T15:51:18.139134 - GLOBAL CHATBOT ERROR: name 'db_json' is not defined
+Traceback (most recent call last):
+  File "D:\Telecom_chatbot\telecom_chatbot\chatbot\views.py", line 425, in chatbot_api
+    answer = generate_answer(message, db_result, user_name=user.name)
+  File "D:\Telecom_chatbot\telecom_chatbot\chatbot\views.py", line 332, in generate_answer
+    prompt = f"""[INST] JSON: {db_json}
+NameError: name 'db_json' is not defined
+
+2026-03-02T15:52:11.193052 - Request: User=a27ef5d7-6311-4d55-8f9f-f3851240fd0a, Message='give some offers'
+2026-03-02T15:52:11.250248 - GLOBAL CHATBOT ERROR: name 'db_json' is not defined
+Traceback (most recent call last):
+  File "D:\Telecom_chatbot\telecom_chatbot\chatbot\views.py", line 425, in chatbot_api
+    answer = generate_answer(message, db_result, user_name=user.name)
+  File "D:\Telecom_chatbot\telecom_chatbot\chatbot\views.py", line 332, in generate_answer
+    prompt = f"""[INST] JSON: {db_json}
+NameError: name 'db_json' is not defined
+
+2026-03-02T15:52:16.561854 - Request: User=a27ef5d7-6311-4d55-8f9f-f3851240fd0a, Message='Any special offers?'
+2026-03-02T15:52:16.581047 - GLOBAL CHATBOT ERROR: name 'db_json' is not defined
+Traceback (most recent call last):
+  File "D:\Telecom_chatbot\telecom_chatbot\chatbot\views.py", line 425, in chatbot_api
+    answer = generate_answer(message, db_result, user_name=user.name)
+  File "D:\Telecom_chatbot\telecom_chatbot\chatbot\views.py", line 332, in generate_answer
+    prompt = f"""[INST] JSON: {db_json}
+NameError: name 'db_json' is not defined
+
+2026-03-02T15:52:33.489068 - Request: User=a27ef5d7-6311-4d55-8f9f-f3851240fd0a, Message='Any special offers?'
+2026-03-02T15:52:33.513408 - GLOBAL CHATBOT ERROR: name 'db_json' is not defined
+Traceback (most recent call last):
+  File "D:\Telecom_chatbot\telecom_chatbot\chatbot\views.py", line 425, in chatbot_api
+    answer = generate_answer(message, db_result, user_name=user.name)
+  File "D:\Telecom_chatbot\telecom_chatbot\chatbot\views.py", line 332, in generate_answer
+    prompt = f"""[INST] JSON: {db_json}
+NameError: name 'db_json' is not defined
+
+2026-03-02T15:57:19.744104 - Request: User=a27ef5d7-6311-4d55-8f9f-f3851240fd0a, Message='Any special offers?'
+2026-03-02T15:58:22.001301 - Answer Generation Error: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=60)
+2026-03-02T16:00:07.241164 - Request: User=a27ef5d7-6311-4d55-8f9f-f3851240fd0a, Message='give some 2gb plans'
+2026-03-02T16:10:14.080526 - Request: User=a27ef5d7-6311-4d55-8f9f-f3851240fd0a, Message='Show me recharge plans'
+2026-03-02T16:12:23.600161 - Request: User=a27ef5d7-6311-4d55-8f9f-f3851240fd0a, Message='list some 2gb plans'
+2026-03-02T16:14:05.494397 - Request: User=a27ef5d7-6311-4d55-8f9f-f3851240fd0a, Message='Show me recharge plans'
+2026-03-02T16:16:21.228806 - Request: User=a27ef5d7-6311-4d55-8f9f-f3851240fd0a, Message='list some 2gb plans'
+2026-03-02T16:18:19.261887 - Request: User=a27ef5d7-6311-4d55-8f9f-f3851240fd0a, Message='list some 2gb data plans'
+2026-03-02T16:19:29.980708 - Request: User=a27ef5d7-6311-4d55-8f9f-f3851240fd0a, Message='list some campaigns'
+2026-03-02T16:20:32.536874 - Answer Generation Error: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=60)
+2026-03-02T16:22:24.594633 - Request: User=a27ef5d7-6311-4d55-8f9f-f3851240fd0a, Message='Any special offers?'
+2026-03-02T16:26:32.906827 - Request: User=f77ef824-ecdf-45df-b331-b55c1d94c1a0, Message='Any special offers?'
+2026-03-02T16:39:51.912066 - Token decoding error: column users_user.last_login does not exist
+LINE 1: SELECT "users_user"."password", "users_user"."last_login", "...
+                                        ^
+
+2026-03-02T16:39:52.092604 - GLOBAL CHATBOT ERROR: column users_user.last_login does not exist
+LINE 1: SELECT "users_user"."password", "users_user"."last_login", "...
+                                        ^
+
+Traceback (most recent call last):
+  File "D:\Telecom_chatbot\new_env\lib\site-packages\django\db\backends\utils.py", line 105, in _execute
+    return self.cursor.execute(sql, params)
+psycopg2.errors.UndefinedColumn: column users_user.last_login does not exist
+LINE 1: SELECT "users_user"."password", "users_user"."last_login", "...
+                                        ^
+
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "D:\Telecom_chatbot\telecom_chatbot\chatbot\views.py", line 393, in chatbot_api
+    user = User.objects.first()
+  File "D:\Telecom_chatbot\new_env\lib\site-packages\django\db\models\manager.py", line 87, in manager_method
+    return getattr(self.get_queryset(), name)(*args, **kwargs)
+  File "D:\Telecom_chatbot\new_env\lib\site-packages\django\db\models\query.py", line 1106, in first
+    for obj in queryset[:1]:
+  File "D:\Telecom_chatbot\new_env\lib\site-packages\django\db\models\query.py", line 386, in __iter__
+    self._fetch_all()
+  File "D:\Telecom_chatbot\new_env\lib\site-packages\django\db\models\query.py", line 1954, in _fetch_all
+    self._result_cache = list(self._iterable_class(self))
+  File "D:\Telecom_chatbot\new_env\lib\site-packages\django\db\models\query.py", line 93, in __iter__
+    results = compiler.execute_sql(
+  File "D:\Telecom_chatbot\new_env\lib\site-packages\django\db\models\sql\compiler.py", line 1623, in execute_sql
+    cursor.execute(sql, params)
+  File "D:\Telecom_chatbot\new_env\lib\site-packages\django\db\backends\utils.py", line 122, in execute
+    return super().execute(sql, params)
+  File "D:\Telecom_chatbot\new_env\lib\site-packages\django\db\backends\utils.py", line 79, in execute
+    return self._execute_with_wrappers(
+  File "D:\Telecom_chatbot\new_env\lib\site-packages\django\db\backends\utils.py", line 92, in _execute_with_wrappers
+    return executor(sql, params, many, context)
+  File "D:\Telecom_chatbot\new_env\lib\site-packages\django\db\backends\utils.py", line 100, in _execute
+    with self.db.wrap_database_errors:
+  File "D:\Telecom_chatbot\new_env\lib\site-packages\django\db\utils.py", line 91, in __exit__
+    raise dj_exc_value.with_traceback(traceback) from exc_value
+  File "D:\Telecom_chatbot\new_env\lib\site-packages\django\db\backends\utils.py", line 105, in _execute
+    return self.cursor.execute(sql, params)
+django.db.utils.ProgrammingError: column users_user.last_login does not exist
+LINE 1: SELECT "users_user"."password", "users_user"."last_login", "...
+                                        ^
+
+
+2026-03-02T16:40:46.950100 - Token decoding error: column users_user.last_login does not exist
+LINE 1: SELECT "users_user"."password", "users_user"."last_login", "...
+                                        ^
+
+2026-03-02T16:40:46.968195 - GLOBAL CHATBOT ERROR: column users_user.last_login does not exist
+LINE 1: SELECT "users_user"."password", "users_user"."last_login", "...
+                                        ^
+
+Traceback (most recent call last):
+  File "D:\Telecom_chatbot\new_env\lib\site-packages\django\db\backends\utils.py", line 105, in _execute
+    return self.cursor.execute(sql, params)
+psycopg2.errors.UndefinedColumn: column users_user.last_login does not exist
+LINE 1: SELECT "users_user"."password", "users_user"."last_login", "...
+                                        ^
+
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "D:\Telecom_chatbot\telecom_chatbot\chatbot\views.py", line 393, in chatbot_api
+    user = User.objects.first()
+  File "D:\Telecom_chatbot\new_env\lib\site-packages\django\db\models\manager.py", line 87, in manager_method
+    return getattr(self.get_queryset(), name)(*args, **kwargs)
+  File "D:\Telecom_chatbot\new_env\lib\site-packages\django\db\models\query.py", line 1106, in first
+    for obj in queryset[:1]:
+  File "D:\Telecom_chatbot\new_env\lib\site-packages\django\db\models\query.py", line 386, in __iter__
+    self._fetch_all()
+  File "D:\Telecom_chatbot\new_env\lib\site-packages\django\db\models\query.py", line 1954, in _fetch_all
+    self._result_cache = list(self._iterable_class(self))
+  File "D:\Telecom_chatbot\new_env\lib\site-packages\django\db\models\query.py", line 93, in __iter__
+    results = compiler.execute_sql(
+  File "D:\Telecom_chatbot\new_env\lib\site-packages\django\db\models\sql\compiler.py", line 1623, in execute_sql
+    cursor.execute(sql, params)
+  File "D:\Telecom_chatbot\new_env\lib\site-packages\django\db\backends\utils.py", line 122, in execute
+    return super().execute(sql, params)
+  File "D:\Telecom_chatbot\new_env\lib\site-packages\django\db\backends\utils.py", line 79, in execute
+    return self._execute_with_wrappers(
+  File "D:\Telecom_chatbot\new_env\lib\site-packages\django\db\backends\utils.py", line 92, in _execute_with_wrappers
+    return executor(sql, params, many, context)
+  File "D:\Telecom_chatbot\new_env\lib\site-packages\django\db\backends\utils.py", line 100, in _execute
+    with self.db.wrap_database_errors:
+  File "D:\Telecom_chatbot\new_env\lib\site-packages\django\db\utils.py", line 91, in __exit__
+    raise dj_exc_value.with_traceback(traceback) from exc_value
+  File "D:\Telecom_chatbot\new_env\lib\site-packages\django\db\backends\utils.py", line 105, in _execute
+    return self.cursor.execute(sql, params)
+django.db.utils.ProgrammingError: column users_user.last_login does not exist
+LINE 1: SELECT "users_user"."password", "users_user"."last_login", "...
+                                        ^
+
+
+2026-03-02T16:41:15.711916 - Token decoding error: column users_user.last_login does not exist
+LINE 1: SELECT "users_user"."password", "users_user"."last_login", "...
+                                        ^
+
+2026-03-02T16:41:15.736441 - GLOBAL CHATBOT ERROR: column users_user.last_login does not exist
+LINE 1: SELECT "users_user"."password", "users_user"."last_login", "...
+                                        ^
+
+Traceback (most recent call last):
+  File "D:\Telecom_chatbot\new_env\lib\site-packages\django\db\backends\utils.py", line 105, in _execute
+    return self.cursor.execute(sql, params)
+psycopg2.errors.UndefinedColumn: column users_user.last_login does not exist
+LINE 1: SELECT "users_user"."password", "users_user"."last_login", "...
+                                        ^
+
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "D:\Telecom_chatbot\telecom_chatbot\chatbot\views.py", line 393, in chatbot_api
+    user = User.objects.first()
+  File "D:\Telecom_chatbot\new_env\lib\site-packages\django\db\models\manager.py", line 87, in manager_method
+    return getattr(self.get_queryset(), name)(*args, **kwargs)
+  File "D:\Telecom_chatbot\new_env\lib\site-packages\django\db\models\query.py", line 1106, in first
+    for obj in queryset[:1]:
+  File "D:\Telecom_chatbot\new_env\lib\site-packages\django\db\models\query.py", line 386, in __iter__
+    self._fetch_all()
+  File "D:\Telecom_chatbot\new_env\lib\site-packages\django\db\models\query.py", line 1954, in _fetch_all
+    self._result_cache = list(self._iterable_class(self))
+  File "D:\Telecom_chatbot\new_env\lib\site-packages\django\db\models\query.py", line 93, in __iter__
+    results = compiler.execute_sql(
+  File "D:\Telecom_chatbot\new_env\lib\site-packages\django\db\models\sql\compiler.py", line 1623, in execute_sql
+    cursor.execute(sql, params)
+  File "D:\Telecom_chatbot\new_env\lib\site-packages\django\db\backends\utils.py", line 122, in execute
+    return super().execute(sql, params)
+  File "D:\Telecom_chatbot\new_env\lib\site-packages\django\db\backends\utils.py", line 79, in execute
+    return self._execute_with_wrappers(
+  File "D:\Telecom_chatbot\new_env\lib\site-packages\django\db\backends\utils.py", line 92, in _execute_with_wrappers
+    return executor(sql, params, many, context)
+  File "D:\Telecom_chatbot\new_env\lib\site-packages\django\db\backends\utils.py", line 100, in _execute
+    with self.db.wrap_database_errors:
+  File "D:\Telecom_chatbot\new_env\lib\site-packages\django\db\utils.py", line 91, in __exit__
+    raise dj_exc_value.with_traceback(traceback) from exc_value
+  File "D:\Telecom_chatbot\new_env\lib\site-packages\django\db\backends\utils.py", line 105, in _execute
+    return self.cursor.execute(sql, params)
+django.db.utils.ProgrammingError: column users_user.last_login does not exist
+LINE 1: SELECT "users_user"."password", "users_user"."last_login", "...
+                                        ^
+
+
+2026-03-02T16:46:26.440370 - Token decoding error: column users_user.last_login does not exist
+LINE 1: SELECT "users_user"."password", "users_user"."last_login", "...
+                                        ^
+
+2026-03-02T16:46:26.525653 - GLOBAL CHATBOT ERROR: column users_user.last_login does not exist
+LINE 1: SELECT "users_user"."password", "users_user"."last_login", "...
+                                        ^
+
+Traceback (most recent call last):
+  File "D:\Telecom_chatbot\new_env\lib\site-packages\django\db\backends\utils.py", line 105, in _execute
+    return self.cursor.execute(sql, params)
+psycopg2.errors.UndefinedColumn: column users_user.last_login does not exist
+LINE 1: SELECT "users_user"."password", "users_user"."last_login", "...
+                                        ^
+
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "D:\Telecom_chatbot\telecom_chatbot\chatbot\views.py", line 393, in chatbot_api
+    user = User.objects.first()
+  File "D:\Telecom_chatbot\new_env\lib\site-packages\django\db\models\manager.py", line 87, in manager_method
+    return getattr(self.get_queryset(), name)(*args, **kwargs)
+  File "D:\Telecom_chatbot\new_env\lib\site-packages\django\db\models\query.py", line 1106, in first
+    for obj in queryset[:1]:
+  File "D:\Telecom_chatbot\new_env\lib\site-packages\django\db\models\query.py", line 386, in __iter__
+    self._fetch_all()
+  File "D:\Telecom_chatbot\new_env\lib\site-packages\django\db\models\query.py", line 1954, in _fetch_all
+    self._result_cache = list(self._iterable_class(self))
+  File "D:\Telecom_chatbot\new_env\lib\site-packages\django\db\models\query.py", line 93, in __iter__
+    results = compiler.execute_sql(
+  File "D:\Telecom_chatbot\new_env\lib\site-packages\django\db\models\sql\compiler.py", line 1623, in execute_sql
+    cursor.execute(sql, params)
+  File "D:\Telecom_chatbot\new_env\lib\site-packages\django\db\backends\utils.py", line 122, in execute
+    return super().execute(sql, params)
+  File "D:\Telecom_chatbot\new_env\lib\site-packages\django\db\backends\utils.py", line 79, in execute
+    return self._execute_with_wrappers(
+  File "D:\Telecom_chatbot\new_env\lib\site-packages\django\db\backends\utils.py", line 92, in _execute_with_wrappers
+    return executor(sql, params, many, context)
+  File "D:\Telecom_chatbot\new_env\lib\site-packages\django\db\backends\utils.py", line 100, in _execute
+    with self.db.wrap_database_errors:
+  File "D:\Telecom_chatbot\new_env\lib\site-packages\django\db\utils.py", line 91, in __exit__
+    raise dj_exc_value.with_traceback(traceback) from exc_value
+  File "D:\Telecom_chatbot\new_env\lib\site-packages\django\db\backends\utils.py", line 105, in _execute
+    return self.cursor.execute(sql, params)
+django.db.utils.ProgrammingError: column users_user.last_login does not exist
+LINE 1: SELECT "users_user"."password", "users_user"."last_login", "...
+                                        ^
+
+
+2026-03-02T16:46:48.001752 - Token decoding error: column users_user.last_login does not exist
+LINE 1: SELECT "users_user"."password", "users_user"."last_login", "...
+                                        ^
+
+2026-03-02T16:46:48.018215 - GLOBAL CHATBOT ERROR: column users_user.last_login does not exist
+LINE 1: SELECT "users_user"."password", "users_user"."last_login", "...
+                                        ^
+
+Traceback (most recent call last):
+  File "D:\Telecom_chatbot\new_env\lib\site-packages\django\db\backends\utils.py", line 105, in _execute
+    return self.cursor.execute(sql, params)
+psycopg2.errors.UndefinedColumn: column users_user.last_login does not exist
+LINE 1: SELECT "users_user"."password", "users_user"."last_login", "...
+                                        ^
+
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "D:\Telecom_chatbot\telecom_chatbot\chatbot\views.py", line 393, in chatbot_api
+    user = User.objects.first()
+  File "D:\Telecom_chatbot\new_env\lib\site-packages\django\db\models\manager.py", line 87, in manager_method
+    return getattr(self.get_queryset(), name)(*args, **kwargs)
+  File "D:\Telecom_chatbot\new_env\lib\site-packages\django\db\models\query.py", line 1106, in first
+    for obj in queryset[:1]:
+  File "D:\Telecom_chatbot\new_env\lib\site-packages\django\db\models\query.py", line 386, in __iter__
+    self._fetch_all()
+  File "D:\Telecom_chatbot\new_env\lib\site-packages\django\db\models\query.py", line 1954, in _fetch_all
+    self._result_cache = list(self._iterable_class(self))
+  File "D:\Telecom_chatbot\new_env\lib\site-packages\django\db\models\query.py", line 93, in __iter__
+    results = compiler.execute_sql(
+  File "D:\Telecom_chatbot\new_env\lib\site-packages\django\db\models\sql\compiler.py", line 1623, in execute_sql
+    cursor.execute(sql, params)
+  File "D:\Telecom_chatbot\new_env\lib\site-packages\django\db\backends\utils.py", line 122, in execute
+    return super().execute(sql, params)
+  File "D:\Telecom_chatbot\new_env\lib\site-packages\django\db\backends\utils.py", line 79, in execute
+    return self._execute_with_wrappers(
+  File "D:\Telecom_chatbot\new_env\lib\site-packages\django\db\backends\utils.py", line 92, in _execute_with_wrappers
+    return executor(sql, params, many, context)
+  File "D:\Telecom_chatbot\new_env\lib\site-packages\django\db\backends\utils.py", line 100, in _execute
+    with self.db.wrap_database_errors:
+  File "D:\Telecom_chatbot\new_env\lib\site-packages\django\db\utils.py", line 91, in __exit__
+    raise dj_exc_value.with_traceback(traceback) from exc_value
+  File "D:\Telecom_chatbot\new_env\lib\site-packages\django\db\backends\utils.py", line 105, in _execute
+    return self.cursor.execute(sql, params)
+django.db.utils.ProgrammingError: column users_user.last_login does not exist
+LINE 1: SELECT "users_user"."password", "users_user"."last_login", "...
+                                        ^
+
+
+2026-03-02T17:02:35.045509 - Token decoding error: column users_user.last_login does not exist
+LINE 1: SELECT "users_user"."password", "users_user"."last_login", "...
+                                        ^
+
+2026-03-02T17:02:35.181690 - GLOBAL CHATBOT ERROR: column users_user.last_login does not exist
+LINE 1: SELECT "users_user"."password", "users_user"."last_login", "...
+                                        ^
+
+Traceback (most recent call last):
+  File "D:\Telecom_chatbot\new_env\lib\site-packages\django\db\backends\utils.py", line 105, in _execute
+    return self.cursor.execute(sql, params)
+psycopg2.errors.UndefinedColumn: column users_user.last_login does not exist
+LINE 1: SELECT "users_user"."password", "users_user"."last_login", "...
+                                        ^
+
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "D:\Telecom_chatbot\telecom_chatbot\chatbot\views.py", line 393, in chatbot_api
+    user = User.objects.first()
+  File "D:\Telecom_chatbot\new_env\lib\site-packages\django\db\models\manager.py", line 87, in manager_method
+    return getattr(self.get_queryset(), name)(*args, **kwargs)
+  File "D:\Telecom_chatbot\new_env\lib\site-packages\django\db\models\query.py", line 1106, in first
+    for obj in queryset[:1]:
+  File "D:\Telecom_chatbot\new_env\lib\site-packages\django\db\models\query.py", line 386, in __iter__
+    self._fetch_all()
+  File "D:\Telecom_chatbot\new_env\lib\site-packages\django\db\models\query.py", line 1954, in _fetch_all
+    self._result_cache = list(self._iterable_class(self))
+  File "D:\Telecom_chatbot\new_env\lib\site-packages\django\db\models\query.py", line 93, in __iter__
+    results = compiler.execute_sql(
+  File "D:\Telecom_chatbot\new_env\lib\site-packages\django\db\models\sql\compiler.py", line 1623, in execute_sql
+    cursor.execute(sql, params)
+  File "D:\Telecom_chatbot\new_env\lib\site-packages\django\db\backends\utils.py", line 122, in execute
+    return super().execute(sql, params)
+  File "D:\Telecom_chatbot\new_env\lib\site-packages\django\db\backends\utils.py", line 79, in execute
+    return self._execute_with_wrappers(
+  File "D:\Telecom_chatbot\new_env\lib\site-packages\django\db\backends\utils.py", line 92, in _execute_with_wrappers
+    return executor(sql, params, many, context)
+  File "D:\Telecom_chatbot\new_env\lib\site-packages\django\db\backends\utils.py", line 100, in _execute
+    with self.db.wrap_database_errors:
+  File "D:\Telecom_chatbot\new_env\lib\site-packages\django\db\utils.py", line 91, in __exit__
+    raise dj_exc_value.with_traceback(traceback) from exc_value
+  File "D:\Telecom_chatbot\new_env\lib\site-packages\django\db\backends\utils.py", line 105, in _execute
+    return self.cursor.execute(sql, params)
+django.db.utils.ProgrammingError: column users_user.last_login does not exist
+LINE 1: SELECT "users_user"."password", "users_user"."last_login", "...
+                                        ^
+
+
+2026-03-02T17:03:39.326095 - Token decoding error: column users_user.last_login does not exist
+LINE 1: SELECT "users_user"."password", "users_user"."last_login", "...
+                                        ^
+
+2026-03-02T17:03:39.344134 - GLOBAL CHATBOT ERROR: column users_user.last_login does not exist
+LINE 1: SELECT "users_user"."password", "users_user"."last_login", "...
+                                        ^
+
+Traceback (most recent call last):
+  File "D:\Telecom_chatbot\new_env\lib\site-packages\django\db\backends\utils.py", line 105, in _execute
+    return self.cursor.execute(sql, params)
+psycopg2.errors.UndefinedColumn: column users_user.last_login does not exist
+LINE 1: SELECT "users_user"."password", "users_user"."last_login", "...
+                                        ^
+
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "D:\Telecom_chatbot\telecom_chatbot\chatbot\views.py", line 393, in chatbot_api
+    user = User.objects.first()
+  File "D:\Telecom_chatbot\new_env\lib\site-packages\django\db\models\manager.py", line 87, in manager_method
+    return getattr(self.get_queryset(), name)(*args, **kwargs)
+  File "D:\Telecom_chatbot\new_env\lib\site-packages\django\db\models\query.py", line 1106, in first
+    for obj in queryset[:1]:
+  File "D:\Telecom_chatbot\new_env\lib\site-packages\django\db\models\query.py", line 386, in __iter__
+    self._fetch_all()
+  File "D:\Telecom_chatbot\new_env\lib\site-packages\django\db\models\query.py", line 1954, in _fetch_all
+    self._result_cache = list(self._iterable_class(self))
+  File "D:\Telecom_chatbot\new_env\lib\site-packages\django\db\models\query.py", line 93, in __iter__
+    results = compiler.execute_sql(
+  File "D:\Telecom_chatbot\new_env\lib\site-packages\django\db\models\sql\compiler.py", line 1623, in execute_sql
+    cursor.execute(sql, params)
+  File "D:\Telecom_chatbot\new_env\lib\site-packages\django\db\backends\utils.py", line 122, in execute
+    return super().execute(sql, params)
+  File "D:\Telecom_chatbot\new_env\lib\site-packages\django\db\backends\utils.py", line 79, in execute
+    return self._execute_with_wrappers(
+  File "D:\Telecom_chatbot\new_env\lib\site-packages\django\db\backends\utils.py", line 92, in _execute_with_wrappers
+    return executor(sql, params, many, context)
+  File "D:\Telecom_chatbot\new_env\lib\site-packages\django\db\backends\utils.py", line 100, in _execute
+    with self.db.wrap_database_errors:
+  File "D:\Telecom_chatbot\new_env\lib\site-packages\django\db\utils.py", line 91, in __exit__
+    raise dj_exc_value.with_traceback(traceback) from exc_value
+  File "D:\Telecom_chatbot\new_env\lib\site-packages\django\db\backends\utils.py", line 105, in _execute
+    return self.cursor.execute(sql, params)
+django.db.utils.ProgrammingError: column users_user.last_login does not exist
+LINE 1: SELECT "users_user"."password", "users_user"."last_login", "...
+                                        ^
+
+
+2026-03-02T17:32:39.215648 - Token decoding error: column users_user.last_login does not exist
+LINE 1: SELECT "users_user"."password", "users_user"."last_login", "...
+                                        ^
+
+2026-03-02T17:32:39.351592 - GLOBAL CHATBOT ERROR: column users_user.last_login does not exist
+LINE 1: SELECT "users_user"."password", "users_user"."last_login", "...
+                                        ^
+
+Traceback (most recent call last):
+  File "D:\Telecom_chatbot\new_env\lib\site-packages\django\db\backends\utils.py", line 105, in _execute
+    return self.cursor.execute(sql, params)
+psycopg2.errors.UndefinedColumn: column users_user.last_login does not exist
+LINE 1: SELECT "users_user"."password", "users_user"."last_login", "...
+                                        ^
+
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "D:\Telecom_chatbot\telecom_chatbot\chatbot\views.py", line 393, in chatbot_api
+    user = User.objects.first()
+  File "D:\Telecom_chatbot\new_env\lib\site-packages\django\db\models\manager.py", line 87, in manager_method
+    return getattr(self.get_queryset(), name)(*args, **kwargs)
+  File "D:\Telecom_chatbot\new_env\lib\site-packages\django\db\models\query.py", line 1106, in first
+    for obj in queryset[:1]:
+  File "D:\Telecom_chatbot\new_env\lib\site-packages\django\db\models\query.py", line 386, in __iter__
+    self._fetch_all()
+  File "D:\Telecom_chatbot\new_env\lib\site-packages\django\db\models\query.py", line 1954, in _fetch_all
+    self._result_cache = list(self._iterable_class(self))
+  File "D:\Telecom_chatbot\new_env\lib\site-packages\django\db\models\query.py", line 93, in __iter__
+    results = compiler.execute_sql(
+  File "D:\Telecom_chatbot\new_env\lib\site-packages\django\db\models\sql\compiler.py", line 1623, in execute_sql
+    cursor.execute(sql, params)
+  File "D:\Telecom_chatbot\new_env\lib\site-packages\django\db\backends\utils.py", line 122, in execute
+    return super().execute(sql, params)
+  File "D:\Telecom_chatbot\new_env\lib\site-packages\django\db\backends\utils.py", line 79, in execute
+    return self._execute_with_wrappers(
+  File "D:\Telecom_chatbot\new_env\lib\site-packages\django\db\backends\utils.py", line 92, in _execute_with_wrappers
+    return executor(sql, params, many, context)
+  File "D:\Telecom_chatbot\new_env\lib\site-packages\django\db\backends\utils.py", line 100, in _execute
+    with self.db.wrap_database_errors:
+  File "D:\Telecom_chatbot\new_env\lib\site-packages\django\db\utils.py", line 91, in __exit__
+    raise dj_exc_value.with_traceback(traceback) from exc_value
+  File "D:\Telecom_chatbot\new_env\lib\site-packages\django\db\backends\utils.py", line 105, in _execute
+    return self.cursor.execute(sql, params)
+django.db.utils.ProgrammingError: column users_user.last_login does not exist
+LINE 1: SELECT "users_user"."password", "users_user"."last_login", "...
+                                        ^
+
+
+2026-03-02T17:37:48.686900 - Token decoding error: column users_user.signup_date does not exist
+LINE 1: ...mber", "users_user"."name", "users_user"."email", "users_use...
+                                                             ^
+
+2026-03-02T17:37:48.823590 - GLOBAL CHATBOT ERROR: column users_user.signup_date does not exist
+LINE 1: ...mber", "users_user"."name", "users_user"."email", "users_use...
+                                                             ^
+
+Traceback (most recent call last):
+  File "D:\Telecom_chatbot\new_env\lib\site-packages\django\db\backends\utils.py", line 105, in _execute
+    return self.cursor.execute(sql, params)
+psycopg2.errors.UndefinedColumn: column users_user.signup_date does not exist
+LINE 1: ...mber", "users_user"."name", "users_user"."email", "users_use...
+                                                             ^
+
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "D:\Telecom_chatbot\telecom_chatbot\chatbot\views.py", line 393, in chatbot_api
+    user = User.objects.first()
+  File "D:\Telecom_chatbot\new_env\lib\site-packages\django\db\models\manager.py", line 87, in manager_method
+    return getattr(self.get_queryset(), name)(*args, **kwargs)
+  File "D:\Telecom_chatbot\new_env\lib\site-packages\django\db\models\query.py", line 1106, in first
+    for obj in queryset[:1]:
+  File "D:\Telecom_chatbot\new_env\lib\site-packages\django\db\models\query.py", line 386, in __iter__
+    self._fetch_all()
+  File "D:\Telecom_chatbot\new_env\lib\site-packages\django\db\models\query.py", line 1954, in _fetch_all
+    self._result_cache = list(self._iterable_class(self))
+  File "D:\Telecom_chatbot\new_env\lib\site-packages\django\db\models\query.py", line 93, in __iter__
+    results = compiler.execute_sql(
+  File "D:\Telecom_chatbot\new_env\lib\site-packages\django\db\models\sql\compiler.py", line 1623, in execute_sql
+    cursor.execute(sql, params)
+  File "D:\Telecom_chatbot\new_env\lib\site-packages\django\db\backends\utils.py", line 122, in execute
+    return super().execute(sql, params)
+  File "D:\Telecom_chatbot\new_env\lib\site-packages\django\db\backends\utils.py", line 79, in execute
+    return self._execute_with_wrappers(
+  File "D:\Telecom_chatbot\new_env\lib\site-packages\django\db\backends\utils.py", line 92, in _execute_with_wrappers
+    return executor(sql, params, many, context)
+  File "D:\Telecom_chatbot\new_env\lib\site-packages\django\db\backends\utils.py", line 100, in _execute
+    with self.db.wrap_database_errors:
+  File "D:\Telecom_chatbot\new_env\lib\site-packages\django\db\utils.py", line 91, in __exit__
+    raise dj_exc_value.with_traceback(traceback) from exc_value
+  File "D:\Telecom_chatbot\new_env\lib\site-packages\django\db\backends\utils.py", line 105, in _execute
+    return self.cursor.execute(sql, params)
+django.db.utils.ProgrammingError: column users_user.signup_date does not exist
+LINE 1: ...mber", "users_user"."name", "users_user"."email", "users_use...
+                                                             ^
+
+
+2026-03-02T17:37:59.810585 - Request: User=f77ef824-ecdf-45df-b331-b55c1d94c1a0, Message='Show me recharge plans'
+2026-03-02T17:39:02.052964 - Answer Generation Error: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=60)
+2026-03-02T17:39:11.351810 - Request: User=f77ef824-ecdf-45df-b331-b55c1d94c1a0, Message='Show me recharge plans'
+2026-03-02T17:40:39.630508 - Request: User=f77ef824-ecdf-45df-b331-b55c1d94c1a0, Message='list some 2gb plans'
+2026-03-02T17:44:00.315883 - Request: User=f77ef824-ecdf-45df-b331-b55c1d94c1a0, Message='list some plans'
+2026-03-02T17:45:02.543928 - Answer Generation Error: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=60)
+2026-03-02T17:48:06.395013 - Request: User=f77ef824-ecdf-45df-b331-b55c1d94c1a0, Message='Show me recharge plans'
+2026-03-02T18:19:56.734845 - Login Error: column users_user.last_login does not exist
+LINE 1: SELECT "users_user"."password", "users_user"."last_login", "...
+                                        ^
+
+2026-03-02T18:20:09.474119 - Login Error: column users_user.last_login does not exist
+LINE 1: SELECT "users_user"."password", "users_user"."last_login", "...
+                                        ^
+
+2026-03-02T18:20:10.145562 - Login Error: column users_user.last_login does not exist
+LINE 1: SELECT "users_user"."password", "users_user"."last_login", "...
+                                        ^
+
+2026-03-02T18:20:11.145355 - Login Error: column users_user.last_login does not exist
+LINE 1: SELECT "users_user"."password", "users_user"."last_login", "...
+                                        ^
+
+2026-03-02T18:20:18.534668 - Login Error: column users_user.last_login does not exist
+LINE 1: SELECT "users_user"."password", "users_user"."last_login", "...
+                                        ^
+
+2026-03-02T18:21:20.150415 - Login Error: column users_user.last_login does not exist
+LINE 1: SELECT "users_user"."password", "users_user"."last_login", "...
+                                        ^
+
+2026-03-02T18:46:17.495692 - Request: User=08f2a4cc-0ea8-4c0a-88c0-2801b846b314, Message='Any special offers?'
+2026-03-02T18:47:19.905451 - Answer Generation Error: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=60)
+2026-03-02T18:57:56.334023 - Token decoding error: connection to server at "202.164.134.176", port 5432 failed: Connection timed out (0x0000274C/10060)
+	Is the server running on that host and accepting TCP/IP connections?
+
+2026-03-02T18:58:17.478777 - GLOBAL CHATBOT ERROR: connection to server at "202.164.134.176", port 5432 failed: Connection timed out (0x0000274C/10060)
+	Is the server running on that host and accepting TCP/IP connections?
+
+Traceback (most recent call last):
+  File "D:\Telecom_chatbot\new_env\lib\site-packages\django\db\backends\base\base.py", line 279, in ensure_connection
+    self.connect()
+  File "D:\Telecom_chatbot\new_env\lib\site-packages\django\utils\asyncio.py", line 26, in inner
+    return func(*args, **kwargs)
+  File "D:\Telecom_chatbot\new_env\lib\site-packages\django\db\backends\base\base.py", line 256, in connect
+    self.connection = self.get_new_connection(conn_params)
+  File "D:\Telecom_chatbot\new_env\lib\site-packages\django\utils\asyncio.py", line 26, in inner
+    return func(*args, **kwargs)
+  File "D:\Telecom_chatbot\new_env\lib\site-packages\django\db\backends\postgresql\base.py", line 332, in get_new_connection
+    connection = self.Database.connect(**conn_params)
+  File "D:\Telecom_chatbot\new_env\lib\site-packages\psycopg2\__init__.py", line 135, in connect
+    conn = _connect(dsn, connection_factory=connection_factory, **kwasync)
+psycopg2.OperationalError: connection to server at "202.164.134.176", port 5432 failed: Connection timed out (0x0000274C/10060)
+	Is the server running on that host and accepting TCP/IP connections?
+
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "D:\Telecom_chatbot\telecom_chatbot\chatbot\views.py", line 393, in chatbot_api
+    user = User.objects.first()
+  File "D:\Telecom_chatbot\new_env\lib\site-packages\django\db\models\manager.py", line 87, in manager_method
+    return getattr(self.get_queryset(), name)(*args, **kwargs)
+  File "D:\Telecom_chatbot\new_env\lib\site-packages\django\db\models\query.py", line 1106, in first
+    for obj in queryset[:1]:
+  File "D:\Telecom_chatbot\new_env\lib\site-packages\django\db\models\query.py", line 386, in __iter__
+    self._fetch_all()
+  File "D:\Telecom_chatbot\new_env\lib\site-packages\django\db\models\query.py", line 1954, in _fetch_all
+    self._result_cache = list(self._iterable_class(self))
+  File "D:\Telecom_chatbot\new_env\lib\site-packages\django\db\models\query.py", line 93, in __iter__
+    results = compiler.execute_sql(
+  File "D:\Telecom_chatbot\new_env\lib\site-packages\django\db\models\sql\compiler.py", line 1621, in execute_sql
+    cursor = self.connection.cursor()
+  File "D:\Telecom_chatbot\new_env\lib\site-packages\django\utils\asyncio.py", line 26, in inner
+    return func(*args, **kwargs)
+  File "D:\Telecom_chatbot\new_env\lib\site-packages\django\db\backends\base\base.py", line 320, in cursor
+    return self._cursor()
+  File "D:\Telecom_chatbot\new_env\lib\site-packages\django\db\backends\base\base.py", line 296, in _cursor
+    self.ensure_connection()
+  File "D:\Telecom_chatbot\new_env\lib\site-packages\django\utils\asyncio.py", line 26, in inner
+    return func(*args, **kwargs)
+  File "D:\Telecom_chatbot\new_env\lib\site-packages\django\db\backends\base\base.py", line 278, in ensure_connection
+    with self.wrap_database_errors:
+  File "D:\Telecom_chatbot\new_env\lib\site-packages\django\db\utils.py", line 91, in __exit__
+    raise dj_exc_value.with_traceback(traceback) from exc_value
+  File "D:\Telecom_chatbot\new_env\lib\site-packages\django\db\backends\base\base.py", line 279, in ensure_connection
+    self.connect()
+  File "D:\Telecom_chatbot\new_env\lib\site-packages\django\utils\asyncio.py", line 26, in inner
+    return func(*args, **kwargs)
+  File "D:\Telecom_chatbot\new_env\lib\site-packages\django\db\backends\base\base.py", line 256, in connect
+    self.connection = self.get_new_connection(conn_params)
+  File "D:\Telecom_chatbot\new_env\lib\site-packages\django\utils\asyncio.py", line 26, in inner
+    return func(*args, **kwargs)
+  File "D:\Telecom_chatbot\new_env\lib\site-packages\django\db\backends\postgresql\base.py", line 332, in get_new_connection
+    connection = self.Database.connect(**conn_params)
+  File "D:\Telecom_chatbot\new_env\lib\site-packages\psycopg2\__init__.py", line 135, in connect
+    conn = _connect(dsn, connection_factory=connection_factory, **kwasync)
+django.db.utils.OperationalError: connection to server at "202.164.134.176", port 5432 failed: Connection timed out (0x0000274C/10060)
+	Is the server running on that host and accepting TCP/IP connections?
+
+
+2026-03-03T09:01:41.584642 - Login Error: connection to server at "202.164.134.176", port 5432 failed: Connection timed out (0x0000274C/10060)
+	Is the server running on that host and accepting TCP/IP connections?
+
+2026-03-03T09:01:42.091331 - Login Error: connection to server at "202.164.134.176", port 5432 failed: Connection timed out (0x0000274C/10060)
+	Is the server running on that host and accepting TCP/IP connections?
+
+2026-03-03T09:02:22.575496 - Login Error: connection to server at "202.164.134.176", port 5432 failed: Connection timed out (0x0000274C/10060)
+	Is the server running on that host and accepting TCP/IP connections?
+
+2026-03-03T09:02:24.831143 - Login Error: connection to server at "202.164.134.176", port 5432 failed: Connection timed out (0x0000274C/10060)
+	Is the server running on that host and accepting TCP/IP connections?
+
+2026-03-03T09:02:32.999784 - Login Error: connection to server at "202.164.134.176", port 5432 failed: Connection timed out (0x0000274C/10060)
+	Is the server running on that host and accepting TCP/IP connections?
+
+2026-03-03T09:02:34.061448 - Login Error: connection to server at "202.164.134.176", port 5432 failed: Connection timed out (0x0000274C/10060)
+	Is the server running on that host and accepting TCP/IP connections?
+
+2026-03-03T11:58:31.466680 - Request: User=8ca814dc-8d2f-4dbf-97ac-ab398dfe777b, Message='Any special offers?'
+2026-03-03T11:59:33.810959 - Answer Generation Error: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=60)
+2026-03-03T11:59:47.385931 - Request: User=8ca814dc-8d2f-4dbf-97ac-ab398dfe777b, Message='give some 1.5 gb plans'
+2026-03-03T12:02:52.147874 - Request: User=8ca814dc-8d2f-4dbf-97ac-ab398dfe777b, Message='give some 1.5gb plans'
+2026-03-03T12:34:40.794046 - Request: User=8ca814dc-8d2f-4dbf-97ac-ab398dfe777b, Message='Any special offers?'
+2026-03-03T12:35:43.600620 - Answer Generation Error: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=60)
+2026-03-03T12:55:28.246670 - Request: User=8ca814dc-8d2f-4dbf-97ac-ab398dfe777b, Message='give some 2gb plans'
+2026-03-03T14:15:28.206976 - Request: User=8ca814dc-8d2f-4dbf-97ac-ab398dfe777b, Message='Any special offers?'
+2026-03-03T14:16:30.808207 - Answer Generation Error: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=60)
+2026-03-03T14:17:08.414066 - Request: User=8ca814dc-8d2f-4dbf-97ac-ab398dfe777b, Message='give some 2gb plans'
+2026-03-03T14:35:26.207973 - Answer Generation Error: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=60)
+2026-03-03T14:35:30.467830 - Request: User=8ca814dc-8d2f-4dbf-97ac-ab398dfe777b, Message='Show me recharge plans'
+2026-03-03T14:36:32.976773 - Answer Generation Error: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=60)
+2026-03-03T14:41:44.129666 - Request: User=8ca814dc-8d2f-4dbf-97ac-ab398dfe777b, Message='Show me recharge plans'
+2026-03-03T14:42:46.554437 - Answer Generation Error: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=60)
+2026-03-03T14:45:41.932302 - Request: User=8ca814dc-8d2f-4dbf-97ac-ab398dfe777b, Message='list some 2gb plans'
+2026-03-03T14:46:44.068905 - Answer Generation Error: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=60)
+2026-03-03T14:50:33.968596 - Request: User=8ca814dc-8d2f-4dbf-97ac-ab398dfe777b, Message='give the plans under 300'
+2026-03-03T14:56:42.437732 - Request: User=8ca814dc-8d2f-4dbf-97ac-ab398dfe777b, Message='give some campaigns'
+2026-03-03T14:57:46.988693 - Answer Generation Error: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=60)
+2026-03-03T14:58:53.234564 - Request: User=8ca814dc-8d2f-4dbf-97ac-ab398dfe777b, Message='list some campaigns'
+2026-03-03T14:59:55.835290 - Answer Generation Error: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=60)
+2026-03-03T15:00:36.689907 - Request: User=8ca814dc-8d2f-4dbf-97ac-ab398dfe777b, Message='Any special offers?'
+2026-03-03T15:01:38.830454 - Answer Generation Error: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=60)
+2026-03-03T15:07:05.548718 - Answer Generation Error: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=60)
+2026-03-03T15:08:25.889686 - Answer Generation Error: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=60)
+2026-03-03T15:24:59.982565 - Answer Generation Error: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=60)
+2026-03-03T15:26:11.235975 - Answer Generation Error: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=60)
+2026-03-03T15:46:01.124446 - Answer Generation Error: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=60)
+2026-03-03T15:47:05.677657 - Answer Generation Error: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=60)
+2026-03-03T15:47:53.621724 - Request: User=8ca814dc-8d2f-4dbf-97ac-ab398dfe777b, Message='Any special offers?'
+2026-03-03T15:48:56.119105 - Answer Generation Error: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=60)
+2026-03-03T15:53:45.119450 - Request: User=8ca814dc-8d2f-4dbf-97ac-ab398dfe777b, Message='give some 2gb plans'
+2026-03-03T15:54:41.394040 - Answer Generation Error: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=60)
+2026-03-03T15:54:48.601697 - Answer Generation Error: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=60)
+2026-03-03T15:57:55.014244 - Answer Generation Error: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=60)
+2026-03-03T16:33:08.870611 - Answer Generation Error: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=60)
+2026-03-03T16:34:16.402770 - Answer Generation Error: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=60)
+2026-03-03T16:40:09.205022 - Answer Generation Error: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=60)
+2026-03-03T16:41:12.201562 - Answer Generation Error: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=60)
+2026-03-03T16:48:10.608700 - Request: User=8ca814dc-8d2f-4dbf-97ac-ab398dfe777b, Message='Any special offers?'
+2026-03-03T16:49:13.023412 - Answer Generation Error: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=60)
+2026-03-03T16:50:24.660956 - Request: User=8ca814dc-8d2f-4dbf-97ac-ab398dfe777b, Message='Show me recharge plans'
+2026-03-03T16:51:26.766843 - Answer Generation Error: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=60)
+2026-03-03T16:52:19.465193 - Answer Generation Error: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=60)
+2026-03-03T16:53:22.168066 - Answer Generation Error: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=60)
+2026-03-03T16:55:47.850255 - Answer Generation Error: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=60)
+2026-03-03T17:06:00.275835 - Request: User=8ca814dc-8d2f-4dbf-97ac-ab398dfe777b, Message='give some 2gb plans'
+2026-03-03T17:17:26.741908 - Request: User=8ca814dc-8d2f-4dbf-97ac-ab398dfe777b, Message='give some special offers'
+2026-03-03T17:18:29.155765 - Answer Generation Error: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=60)
+2026-03-06T18:36:40.659616 - Request: User=8ca814dc-8d2f-4dbf-97ac-ab398dfe777b, Message='Show me recharge plans'
+2026-03-06T18:58:55.920042 - Request: User=8ca814dc-8d2f-4dbf-97ac-ab398dfe777b, Message='Show me recharge plans'
+2026-03-09T11:37:12.537344 - Request: User=8ca814dc-8d2f-4dbf-97ac-ab398dfe777b, Message='Any special offers?'
+2026-03-09T11:38:14.781771 - Answer Generation Error: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=60)
+2026-03-11T11:38:40.469369 - Request: User=2522e49a-43c2-4718-862c-18f1cc066744, Message='Show me recharge plans'
+2026-03-11T11:39:42.773305 - Answer Generation Error: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=60)
